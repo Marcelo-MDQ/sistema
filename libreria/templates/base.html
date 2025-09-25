@@ -1,0 +1,122 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title> {% block titulo %}  {% endblock %} </title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Sitio con base de películas del cine western">
+  <meta name="keywords" content="Inspector Morse">
+ 
+  <!-- Bootstrap CSS v5.2.0-beta1 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
+    integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+
+  <!-- mi propio archivo css -->
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}" type="text/css">
+
+  <!--
+  <link rel="stylesheet" href="{% static 'css/morse.css' %}">
+  -->
+</head>
+
+<body>
+  <header>
+
+
+  </header>
+
+ <main class="page">
+    
+  
+    <div class="container" >
+
+
+        <br/>
+        <div class="row">
+
+
+
+
+          <div class="col-12">
+
+                  <!-- por ahora no uso fixed-top, tengo que arreglar que heroku me vea el css -->
+                  <nav class="navbar justify-content-center navbar-expand navbar-white bg-white">
+                      <div class="nav navbar-nav">
+                          <a class="nav-item nav-link active" href="{% url 'inicio' %}" aria-current="page">INICIO <span class="visually-hidden">(current)</span></a>
+                          <a class="nav-link nav-link active" href="{% url 'capitulos' %}">Capítulos</a>
+
+
+                          <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                              Material
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                              <li><a class="dropdown-item">Notas</a></li>
+                              <li><hr class="dropdown-divider"></li>
+                              <li><a class="dropdown-item">Protagonistas</a></li>
+                              <li><a class="dropdown-item">Invitados</a></li>
+
+                            </ul>
+                          </li>
+
+
+                      </div>
+
+
+                  </nav>
+
+
+
+            {% block contenido %}  {% endblock %}
+            </div>
+        </div>
+    </div>        
+
+  </br></br>
+
+  </main>
+
+
+  <footer>
+    <!--
+    <div align="center">
+      {% load static %}        
+      <img src="{% static 'img/red-telephone.png' %}" width="90" float="right" srcset="" class="icon-brit">
+      <img src="{% static 'img/mug-of-beer-icon-transparent.png' %}" width="120" float="right" srcset="" class="icon-brit">
+      <img src="{% static 'img/car-jaguar-mark-2-transparente.png' %}" width="120" float="right" srcset="" class="icon-brit">
+    </div>
+    </br>
+    -->
+  </footer>
+
+
+  <!--
+  <footer class="morse-footer mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center py-4">
+      <div class="text-center text-md-start small mb-3 mb-md-0">
+        © {{ now|date:'Y' }} – Proyecto Inspector Morse · Oxford, Inglaterra
+      </div>
+      <div class="d-flex gap-3 justify-content-center">
+        <img src="{% static 'img/red-telephone.png' %}" alt="Cabina telefónica" class="icon-brit">
+        <img src="{% static 'img/mug-of-beer-icon-transparent.png' %}" alt="Pub inglés" class="icon-brit">
+        <img src="{% static 'img/car-jaguar-mark-2-transparente.png' %}" alt="Jaguar clásico" class="icon-brit">
+      </div>
+    </div>
+  </footer>
+ -->
+
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.5/dist/umd/popper.min.js"
+    integrity="sha384-Xe+8cL9oJa6tN/veChSP7q+mnSPaj5Bcu9mPX5F5xIGE0DVittaqT5lorf0EI7Vk" crossorigin="anonymous">
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.min.js"
+    integrity="sha384-ODmDIVzN+pFdexxHEHFBQH3/9/vQ9uori45z4JjnFsRydbmQbmL5t1tQ0culUzyK" crossorigin="anonymous">
+  </script>
+</body>
+
+
+</html>
