@@ -1,32 +1,39 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block titulo %} INSPECTOR MORSE {% endblock %}
 
-{% block contenido %} 
+{% block contenido %}
+<style>
+    /* Aplicamos la imagen al fondo de toda la página */
+    body {
+        background-image: url('{% static "img/fondo-IA-1.png" %}');
+        background-size: cover;       /* Hace que la imagen cubra el 100% del espacio sin deformarse */
+        background-position: center;  /* Centra la imagen en la pantalla */
+        background-repeat: no-repeat; /* Evita que la imagen se repita como mosaico */
+        background-attachment: fixed; /* (Opcional) Deja el fondo fijo si el usuario hace scroll */
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;            /* Asegura que al menos ocupe el 100% del alto de la ventana */
+    }
 
+    /* Ocultamos el fondo blanco de tu div .card actual para que se vea la imagen de atrás */
+    .card {
+        background-color: transparent !important;
+        border: none;
+    }
+</style>
 
-<div class="card " >
-
-    <main role="main" >
+<div class="card">
+    <main role="main">
+        <!-- El contenido central está vacío ahora porque la imagen pasó al fondo -->
         
-              <div align="center">
-                {% load static %}        
-                <img src="{% static "img/inspector-morse-recortado.png" %}" width="60%" float="right" srcset="">
-              </div>
-
-  
-      <!--
-      </br>
-      <div class="card-body bg-light text-black rounded">
-        <h4 class="card-title " align="center">Top capítulos</h4>
-        <div class="container  " align="center">
-         </div>
-      </div>
-      </br>
-      -->
-  
+        <!-- Aquí puedes descomentar y agregar tu contenido (Top capítulos, etc.) -->
+        <!-- 
+        <div class="card-body text-white rounded">
+            <h4 class="card-title" align="center">Top capítulos</h4>
+        </div>
+        -->
     </main>
-    
-</div> 
-  
+</div>
 {% endblock %}

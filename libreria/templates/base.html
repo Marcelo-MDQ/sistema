@@ -20,6 +20,35 @@
   <!--
   <link rel="stylesheet" href="{% static 'css/morse.css' %}">
   -->
+
+  <style>
+      .menu-lateral {
+          position: fixed;     /* Mantiene el menú fijo en la pantalla */
+          top: 25%;            /* Distancia desde arriba (ajústalo a tu gusto) */
+          left: 5%;            /* Distancia desde el borde izquierdo */
+          display: flex;
+          flex-direction: column; /* Apila los elementos verticalmente */
+          gap: 35px;           /* Espacio entre cada palabra */
+          z-index: 1000;       /* Asegura que el menú siempre esté por encima del resto */
+      }
+
+      .menu-lateral a {
+          color: #000000;      /* Color negro */
+          font-size: 1.5rem;   /* Tamaño de la letra grande */
+          font-weight: 900;    /* Letra bien gruesa (negrita) */
+          text-decoration: none; /* Quita el subrayado de los links */
+          text-transform: uppercase; /* Fuerza las mayúsculas */
+          font-family: 'Arial', sans-serif; /* Cambia a la fuente que prefieras */
+          transition: transform 0.2s ease, color 0.2s ease; /* Efecto suave */
+      }
+
+      /* Efecto al pasar el mouse por encima (opcional pero recomendado) */
+      .menu-lateral a:hover {
+          color: #333333;
+          transform: translateX(10px); /* Mueve la palabra un poquito a la derecha */
+      }
+  </style>
+
 </head>
 
 <body>
@@ -42,33 +71,13 @@
 
           <div class="col-12">
 
-                  <!-- por ahora no uso fixed-top, tengo que arreglar que heroku me vea el css -->
-                  <nav class="navbar justify-content-center navbar-expand navbar-white bg-white">
-                      <div class="nav navbar-nav">
-                          <a class="nav-item nav-link active" href="{% url 'inicio' %}" aria-current="page">INICIO <span class="visually-hidden">(current)</span></a>
-                          <a class="nav-link nav-link active" href="{% url 'capitulos' %}">Capítulos</a>
-
-
-                          <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                              Material
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                              <li><a class="dropdown-item">Notas</a></li>
-                              <li><hr class="dropdown-divider"></li>
-                              <li><a class="dropdown-item">Protagonistas</a></li>
-                              <li><a class="dropdown-item">Invitados</a></li>
-
-                            </ul>
-                          </li>
-
-
-                      </div>
-
-
-                  </nav>
-
-
+                  <div class="menu-lateral">
+                      <a href="{% url 'inicio' %}">Inicio</a>
+                      <a href="{% url 'capitulos' %}">Capítulos</a>
+                      <a href="#">Personajes</a>
+                      <a href="#">Invitados</a>
+                      <a href="#">Notas</a>
+                  </div>
 
             {% block contenido %}  {% endblock %}
             </div>
