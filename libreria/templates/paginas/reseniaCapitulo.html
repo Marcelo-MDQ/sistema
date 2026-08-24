@@ -3,8 +3,44 @@
 {% block titulo %} Capítulo {% endblock %}
 
 {% block contenido %} 
+<style>
+    .caja-transparente {
+        /* 1. Evita que pise el menú lateral empujándolo a la derecha */
+        margin-left: 25%;  /* Ajusta este valor si tu menú es más ancho o estrecho */
+        margin-right: 5%;  /* Deja un pequeño margen del lado derecho */
+        margin-top: 5vh;   /* Baja la caja un poco desde el techo */
+        
+        /* 2. Hace que el fondo sea blanco, pero semi-transparente (60% de opacidad) */
+        background-color: rgba(255, 255, 255, 0.6); 
+        
+        /* 3. Centra el texto y le da forma a la caja */
+        text-align: center; 
+        padding: 40px;
+        border-radius: 15px; /* Esquinas redondeadas suaves */
+        
+        /* 4. (Opcional) Le da un efecto moderno de "vidrio esmerilado" al fondo */
+        backdrop-filter: blur(4px); 
+    }
 
-<div class="card">
+    /* Estilos para que los enlaces de los capítulos se lean claros */
+    .caja-transparente a {
+        color: #1a1a1a;        /* Gris muy oscuro para que resalte sobre el blanco opaco */
+        text-decoration: none; /* Quita el subrayado feo de los links */
+        line-height: 2.2;      /* Separa un poco los renglones para que no estén pegados */
+        margin: 0 10px;        /* Separa un capítulo de otro hacia los lados */
+        display: inline-block; /* Ayuda a que los márgenes funcionen mejor */
+    }
+
+    /* Efecto al pasar el mouse por encima del capítulo */
+    .caja-transparente a:hover {
+        color: #000000;
+        font-weight: bold;
+        transform: scale(1.05); /* Hace que el texto crezca un poquitito */
+        transition: 0.2s;
+    }
+</style>
+
+<div class="caja-transparente">
 
     <div class="card-body">
 
