@@ -6,12 +6,13 @@
 <style>
     .caja-transparente {
         /* 1. Evita que pise el menú lateral empujándolo a la derecha */
-        margin-left: 25%;  /* Ajusta este valor si tu menú es más ancho o estrecho */
-        margin-right: 5%;  /* Deja un pequeño margen del lado derecho */
+        margin-left: 12%;  /* Ajusta este valor si tu menú es más ancho o estrecho */
+        margin-right: 2%;  /* Deja un pequeño margen del lado derecho */
         margin-top: 5vh;   /* Baja la caja un poco desde el techo */
         
         /* 2. Hace que el fondo sea blanco, pero semi-transparente (60% de opacidad) */
-        background-color: rgba(255, 255, 255, 0.6); 
+        /*  background-color: rgba(255, 255, 255, 0.6);  */
+        background-color: transparent;
         
         /* 3. Centra el texto y le da forma a la caja */
         text-align: center; 
@@ -69,7 +70,7 @@
                 </div>
 
                 
-                <div class="card col-xs-12 col-sm-12 col-md-8 col-lg-6">
+                <div class="card bg-transparent border-0 col-xs-12 col-sm-12 col-md-8 col-lg-6">
 
                     {% if capitulos.resenia %}  
                         <p>

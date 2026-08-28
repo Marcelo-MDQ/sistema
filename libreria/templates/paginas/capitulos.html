@@ -4,58 +4,134 @@
 
 {% block contenido %} 
 <style>
-    .caja-transparente {
-        /* 1. Evita que pise el menú lateral empujándolo a la derecha */
-        margin-left: 25%;  /* Ajusta este valor si tu menú es más ancho o estrecho */
-        margin-right: 5%;  /* Deja un pequeño margen del lado derecho */
-        margin-top: 5vh;   /* Baja la caja un poco desde el techo */
-        
-        /* 2. Hace que el fondo sea blanco, pero semi-transparente (60% de opacidad) */
-        background-color: rgba(255, 255, 255, 0.6); 
-        
-        /* 3. Centra el texto y le da forma a la caja */
-        text-align: center; 
-        padding: 40px;
-        border-radius: 15px; /* Esquinas redondeadas suaves */
-        
-        /* 4. (Opcional) Le da un efecto moderno de "vidrio esmerilado" al fondo */
-        backdrop-filter: blur(4px); 
+    /* Usamos el mismo margen que ajustamos antes para respetar el menú */
+    .contenedor-capitulos {
+        margin-left: 22%;  
+        margin-right: 2%;  
+        margin-top: 5vh;
+        padding-bottom: 50px;
     }
 
-    /* Estilos para que los enlaces de los capítulos se lean claros */
-    .caja-transparente a {
-        color: #1a1a1a;        /* Gris muy oscuro para que resalte sobre el blanco opaco */
-        text-decoration: none; /* Quita el subrayado feo de los links */
-        line-height: 2.2;      /* Separa un poco los renglones para que no estén pegados */
-        margin: 0 10px;        /* Separa un capítulo de otro hacia los lados */
-        display: inline-block; /* Ayuda a que los márgenes funcionen mejor */
+    /* Estilo para los títulos de cada temporada */
+    .titulo-temporada {
+        color: #1a1a1a; 
+        font-weight: 900;
+        font-size: 2rem;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.2); /* Una línea sutil debajo del título */
+        margin-top: 40px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        text-transform: uppercase;
     }
 
-    /* Efecto al pasar el mouse por encima del capítulo */
-    .caja-transparente a:hover {
-        color: #000000;
+    /* Estilo para la tarjeta de cada capítulo individual */
+    .tarjeta-capitulo {
+        display: block;
+        background-color: transparent;
+        text-decoration: none;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        transition: transform 0.3s ease; /* Transición suave para el hover */
+    }
+
+    /* Efecto al pasar el mouse sobre un capítulo (hace un pequeño zoom) */
+    .tarjeta-capitulo:hover {
+        transform: scale(1.05);
+        color: #000;
+        text-decoration: none;
+    }
+
+    /* Estilo de la miniatura para que todas queden del mismo tamaño */
+    .imagen-miniatura {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9; /* Fuerza el formato horizontal (panorámico) */
+        object-fit: cover;  /* Recorta la imagen sin deformarla para que llene la caja */
+        border-radius: 10px; /* Bordes redondeados modernos */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* Sombra para despegarla del fondo naranja */
+        margin-bottom: 12px;
+    }
+
+    /* Estilo para el número y nombre del capítulo debajo de la foto */
+    .titulo-capitulo {
+        font-size: 1.1rem;
         font-weight: bold;
-        transform: scale(1.05); /* Hace que el texto crezca un poquitito */
-        transition: 0.2s;
+        text-align: center;
+        line-height: 1.2;
     }
 </style>
 
 <div class="caja-transparente">
     <div class="card-body">
         <div class="row justify-content-md-center">
-                    {% for capitulo in capitulos %}
 
+
+<div class="container-fluid contenedor-capitulos">
+    
+    <!-- MAGIA DE DJANGO: Agrupamos los capítulos por su campo 'temporada' -->
+    <!-- (Asegúrate de que la variable que mandas desde tu views.py se llame 'capitulos') -->
+    {% regroup capitulos by temporada as lista_temporadas %}
+
+    <!-- Recorremos cada temporada creada por el regroup -->
+    {% for temporada in lista_temporadas %}
+        
+        <h2 class="titulo-temporada">Temporada {{ temporada.grouper }}</h2>
+        
+        <!-- Creamos una fila de Bootstrap para los capítulos de esta temporada -->
+        <div class="row">
+            
+            <!-- Recorremos los capítulos que pertenecen exclusivamente a esta temporada -->
+            {% for capitulo in temporada.list %}
+                
+                <!-- Clases de grilla: En móviles 1 columna (col-12), en tablets 2 (col-md-6), en pantallas grandes 4 (col-lg-3) -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    
+
+    
+                        <!-- 1. CONDICIÓN PRINCIPAL: ¿Tiene review (vista = True)? -->
                         {% if capitulo.vista %}
-                                <div class="col-md-auto">{{ capitulo.id_capitulo }}: 
-                                    <a href="{% url 'resenia_Capitulo' capitulo.id_capitulo %}">{{ capitulo.titulo_ingles }}</a>
-                                    
-                                </div>
-                            {% else %}
-                                <div class="col-md-auto">{{ capitulo.id_capitulo }}: {{ capitulo.titulo_ingles }}
-                                </div>
+                            <!-- Si tiene review, usamos <a> para que sea un enlace en el que se pueda hacer clic -->
+                            <a href="{% url 'resenia_Capitulo' capitulo.id_capitulo %}" class="tarjeta-capitulo">
+                        {% else %}
+                            <!-- Si NO tiene review, usamos <div> para que mantenga el diseño pero NO sea un enlace -->
+                            <!-- (Le agregamos opacity para que visualmente se note que aún no está disponible) -->
+                            <div class="tarjeta-capitulo" style="cursor: default; opacity: 0.5;">
                         {% endif %}
+                            
+                            <!-- 2. LA IMAGEN -->
+                            {% if capitulo.imagen1_horizontal %}
+                                <img src="{{ capitulo.imagen1_horizontal.url }}" alt="{{ capitulo.titulo_ingles }}" class="imagen-miniatura">
+                            {% else %}
+                                <!-- La caja gris de reemplazo -->
+                                <div class="imagen-miniatura" style="background-color: rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center;">
+                                    <span>Sin imagen</span>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- 3. EL TEXTO (Número y título) -->
+                            <div class="titulo-capitulo">
+                                {{ capitulo.numero_temporada }}. {{ capitulo.titulo_ingles }}
+                            </div>
 
-                    {% endfor %}
+                        <!-- 4. CERRAMOS LA ETIQUETA CORRESPONDIENTE -->
+                        {% if capitulo.vista %}
+                            </a>
+                        {% else %}
+                            </div>
+                        {% endif %}
+    
+                </div>
+                
+            {% endfor %}
+            
+        </div>
+        
+    {% endfor %}
+
+</div>
+
+
+
         </div>
     </div>
 </div> 
