@@ -5,11 +5,27 @@
 {% block contenido %} 
 <style>
     /* Usamos el mismo margen que ajustamos antes para respetar el menú */
+
+    /* 1. Diseño por defecto (Monitores grandes) */
     .contenedor-capitulos {
-        margin-left: 22%;  
-        margin-right: 2%;  
-        margin-top: 5vh;
+        padding-left: 22%;  /* Reemplazamos margin-left por padding-left */
+        padding-right: 2%;  /* Reemplazamos margin-right por padding-right */
+        padding-top: 5vh;
         padding-bottom: 50px;
+    }
+
+    /* 2. Diseño para Notebooks o pantallas medianas */
+    @media (max-width: 1400px) {
+        .contenedor-capitulos {
+            padding-left: 28%; /* Empuja el contenido usando padding */
+        }
+    }
+
+    /* 3. Diseño para Tablets o pantallas más chicas */
+    @media (max-width: 1024px) {
+        .contenedor-capitulos {
+            padding-left: 35%; /* Empuja el contenido usando padding */
+        }
     }
 
     /* Estilo para los títulos de cada temporada */
